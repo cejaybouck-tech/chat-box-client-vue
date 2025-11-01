@@ -72,7 +72,7 @@ function connect() {
       if (payload.type === "user_joined") {
         messages.value.push({
           username: "",
-          text: `${payload.username} has joined the chat.`,
+          message: `${payload.username} has joined the chat.`,
         });
         if (!users.value.includes(payload.username))
           users.value = [...users.value, payload.username];
@@ -84,7 +84,7 @@ function connect() {
       if (payload.type === "user_left") {
         messages.value.push({
           username: "",
-          text: `${payload.username} has left the chat.`,
+          message: `${payload.username} has left the chat.`,
         });
         users.value = users.value.filter((u) => u !== payload.username);
         return;
@@ -94,7 +94,7 @@ function connect() {
       if (payload.type === "message" && typeof payload.message === "string") {
         messages.value.push({
           username: payload.username,
-          text: payload.message,
+          message: payload.message,
         });
       }
     } catch (error) {
@@ -234,7 +234,7 @@ onBeforeUnmount(() => {
                   "
                   >{{ m.username }}:</span
                 >
-                <span class="ml-2 break-words">{{ m.text }}</span>
+                <span class="ml-2 break-words">{{ m.message }}</span>
               </div>
             </template>
             <div v-else class="text-gray-400 text-sm">No messages yet</div>
